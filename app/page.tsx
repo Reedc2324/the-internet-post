@@ -1,6 +1,7 @@
 import "./globals.css";
 import { Suspense } from "react";
 import PaperDate from "@/components/PaperDate";
+import CategoryVideo from "@/components/CategoryVideo";
 
 export default function Home() {
 
@@ -24,18 +25,24 @@ export default function Home() {
 
         <div className="flex justify-between items-start w-full gap-8">
             <div className="w-[400px] m-auto">
-              {/*Video card component here  */}
+              <Suspense fallback={<p>Loading Video</p>}>
+                <CategoryVideo table={"featured"} tagline="Todays Top Video" rank={1}/>
+              </Suspense>
             </div>
 
             <div className="block text-right mx-auto pl-20">
               <h1 className="text-2xl font-bold">In Other News</h1>
               <hr className="border-t my-2" />
               <div className="w-[150px] text-left">
-                {/*Video card component here  */}
+                <Suspense fallback={<p>Loading Video</p>}>
+                  <CategoryVideo table={"featured"} tagline="Making Headlines" rank={2}/>
+                </Suspense>
               </div>
               <hr className="border-t my-2" />
               <div className="w-[150px] text-left">
-                {/*Video card component here  */}
+                <Suspense fallback={<p>Loading Video</p>}>
+                  <CategoryVideo table={"featured"} tagline="Worth the Watch" rank={3}/>
+                </Suspense>
               </div>
             </div>
         </div>
@@ -45,21 +52,32 @@ export default function Home() {
         <div className="text-left w-fit">
           <h1 className="text-2xl text-center">Sports</h1>
           <div className="w-[200px] text-center">
-            {/*Video card component here  */}
+            <Suspense fallback={<p>Loading Video</p>}>
+              <CategoryVideo table={"sports"} tagline="Top Sports Video"/>
+            </Suspense>
           </div>
         </div>
         <div className="text-center w-fit">
           <h1 className="text-2xl text-center">Tech</h1>
           <div className="w-[200px] text-center">
-            {/*Video card component here  */}        
+            <Suspense fallback={<p>Loading Video</p>}>
+              <CategoryVideo table={"tech"} tagline="Top Tech Video"/>
+            </Suspense>        
           </div>
         </div>
         <div className="text-right w-fit">
           <h1 className="text-2xl text-center">Culture</h1>
           <div className="w-[200px] text-center">
-            {/*Video card component here  */}
+            <Suspense fallback={<p>Loading Video</p>}>
+              <CategoryVideo table={"culture"} tagline="Top Culture Video"/>
+            </Suspense>
           </div>
         </div>
+      </div>
+      <hr className="border-t my-2" />
+      <div className="text-center">
+        <h3>Want to submit your own video?</h3>
+        <a href="/submission" className="text-blue-600 text-center">Submit one here!</a>
       </div>
     </div>
   );
