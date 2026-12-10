@@ -24,9 +24,9 @@ export default function Home() {
 
 
         <div className="flex justify-between items-start w-full gap-8">
-            <div className="w-[400px] m-auto">
+            <div className="w-[400px] mx-auto h-fit">
               <Suspense fallback={<p>Loading Video</p>}>
-                <CategoryVideo table={"featured"} tagline="Todays Top Video" rank={1}/>
+                <CategoryVideo table={"featured"} tagline="Todays Top Video" rank={1} />
               </Suspense>
             </div>
 

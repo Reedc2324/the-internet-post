@@ -1,4 +1,4 @@
-import { getTopVideos } from "@/lib/videos";
+import { getEditionVideos } from "@/lib/videos";
 import TikTokCard from "./TikTokCard";
 import InstagramCard from "./InstagramCard";
 import { connection } from "next/server";
@@ -19,7 +19,7 @@ export default async function CategoryVideo({
 }: CategoryProps) {
     await connection();
 
-    const videos = await getTopVideos(table, 3)
+    const videos = await getEditionVideos(table)
     
     const index = rank-1;
 

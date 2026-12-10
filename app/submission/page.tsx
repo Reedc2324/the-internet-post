@@ -9,10 +9,15 @@ import { submitVideo } from './actions';
 export default function page() {
 
   const [url, setUrl] = useState('')
+  const instagramRegex = /^https?:\/\/(?:www\.)?instagram\.com\/reel\/[A-Za-z0-9_-]+\/?(?:\?[^\s]*)?$/;
+
 
   async function handleSubmit(formData : FormData) {
-    await submitVideo(formData)
-    setUrl("")
+    if (await submitVideo(formData) == false){
+        setUrl("");
+    }else{
+        setUrl("")
+    }
   }
   return (
     <div>
@@ -24,12 +29,19 @@ export default function page() {
       <div className="flex w-full gap-10 items-start px-5">
 
     <div>
+        <a href='../'>&larr; Back to todays edition</a>
         <h1 className="text-3xl">Submit your video!</h1>
         <p>Enter your video's URL</p>
 
         <form action={handleSubmit} className="py-10">
             <div>
                 <h2 className="text-3xl font-bold">URL:</h2>
+                {!url.includes("instagram.com") && !url.includes("tiktok.com") && url != "" &&
+                    <p className='text-red-500'>Enter an Instagram Reel or a Tiktok</p>
+                }
+                {!instagramRegex.test(url) && url != "" &&
+                    <p className='text-red-500'>Invalid Link</p>
+                }
                 <input
                     type="text"
                     name="url"
@@ -50,7 +62,7 @@ export default function page() {
                     name="category"
                     className="block border rounded-lg p-3"
                 >
-                    <option value="none">None</option>
+                    <option value="featured">None</option>
                     <option value="sports">Sports</option>
                     <option value="tech">Tech</option>
                     <option value="culture">Culture</option>
