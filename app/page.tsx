@@ -7,8 +7,8 @@ export default function Home() {
 
   return (
     <div>
-      <h1 className="text-6xl text-center m-auto font-serif font-bold py-6 bg-paper">The Internet Post</h1>
-      <p className="text-xl text-center m-auto font-serif">All of the trends. None of the doomscrolling</p>
+      <h1 className="text-4xl sm:text-5xl lg:text-6xl text-center m-auto font-serif font-bold py-4 sm:py-6 bg-paper">The Internet Post</h1>
+      <p className="text-base sm:text-xl text-center m-auto font-serif">All of the trends. None of the doomscrolling</p>
 
       <hr className="border-t-2 text-ink my-4" />
 
@@ -23,23 +23,23 @@ export default function Home() {
         <hr className="border-t my-2 w-1/2" />
 
 
-        <div className="flex justify-between items-start w-full gap-8">
-            <div className="w-[400px] mx-auto h-fit">
+        <div className="grid grid-cols-1 lg:grid-cols-2 items-start w-full gap-8 lg:gap-12">
+            <div className="w-full min-w-0 max-w-[400px] mx-auto h-fit">
               <Suspense fallback={<p>Loading Video</p>}>
                 <CategoryVideo table={"featured"} tagline="Todays Top Video" rank={1} />
               </Suspense>
             </div>
 
-            <div className="block text-right mx-auto pl-20">
+            <div className="w-full min-w-0 max-w-[400px] mx-auto text-center lg:text-right">
               <h1 className="text-2xl font-bold">In Other News</h1>
               <hr className="border-t my-2" />
-              <div className="w-[150px] text-left">
+              <div className="w-full min-w-0 text-left">
                 <Suspense fallback={<p>Loading Video</p>}>
                   <CategoryVideo table={"featured"} tagline="Making Headlines" rank={2}/>
                 </Suspense>
               </div>
               <hr className="border-t my-2" />
-              <div className="w-[150px] text-left">
+              <div className="w-full min-w-0 text-left">
                 <Suspense fallback={<p>Loading Video</p>}>
                   <CategoryVideo table={"featured"} tagline="Worth the Watch" rank={3}/>
                 </Suspense>
@@ -48,26 +48,26 @@ export default function Home() {
         </div>
       </div>
       <hr className="border-t-2 my-4" />
-      <div className="grid grid-cols-3 w-fit m-auto justify-items-center gap-40">
-        <div className="text-left w-fit">
+      <div className="grid grid-cols-1 xl:grid-cols-3 w-full m-auto justify-items-center gap-8">
+        <div className="text-left w-full min-w-0 max-w-[400px]">
           <h1 className="text-2xl text-center">Sports</h1>
-          <div className="w-[200px] text-center">
+          <div className="w-full text-center">
             <Suspense fallback={<p>Loading Video</p>}>
               <CategoryVideo table={"sports"} tagline="Top Sports Video"/>
             </Suspense>
           </div>
         </div>
-        <div className="text-center w-fit">
+        <div className="text-center w-full min-w-0 max-w-[400px]">
           <h1 className="text-2xl text-center">Tech</h1>
-          <div className="w-[200px] text-center">
+          <div className="w-full text-center">
             <Suspense fallback={<p>Loading Video</p>}>
               <CategoryVideo table={"tech"} tagline="Top Tech Video"/>
             </Suspense>        
           </div>
         </div>
-        <div className="text-right w-fit">
+        <div className="text-right w-full min-w-0 max-w-[400px]">
           <h1 className="text-2xl text-center">Culture</h1>
-          <div className="w-[200px] text-center">
+          <div className="w-full text-center">
             <Suspense fallback={<p>Loading Video</p>}>
               <CategoryVideo table={"culture"} tagline="Top Culture Video"/>
             </Suspense>
@@ -77,7 +77,7 @@ export default function Home() {
       <hr className="border-t my-2" />
       <div className="text-center">
         <h3>Want to submit your own video?</h3>
-        <a href="/submission" className="text-blue-600 text-center">Submit one here!</a>
+        <a href="/submission" className="inline-flex min-h-11 items-center text-blue-600 text-center underline">Submit one here!</a>
       </div>
     </div>
   );

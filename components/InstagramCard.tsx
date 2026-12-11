@@ -27,18 +27,19 @@ export default function InstagramCard({
     const embedURL = `https://www.instagram.com/reel/${reelId}/embed/`;
 
   return(
-    <div className="flex flex-col items-center w-full my-4">
+    <div className="flex flex-col items-center w-full min-w-0 my-4">
     <iframe
         src={embedURL}
         style={{
             width: "100%",
-            minWidth: "326px",
+            minWidth: 0,
             height: "500px",
         }}
         scrolling="no"
         allowFullScreen
         allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-        className="relative z-10 border-0 rounded-2xl"
+        title="Instagram Reel"
+        className="relative z-10 max-w-full border-0 rounded-2xl"
     />
 
     <h2 className="font-bold font-serif text-center text-xl mt-2">
