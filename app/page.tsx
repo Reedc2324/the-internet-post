@@ -2,6 +2,7 @@ import "./globals.css";
 import { Suspense } from "react";
 import PaperDate from "@/components/PaperDate";
 import CategoryVideo from "@/components/CategoryVideo";
+import Link from "next/link";
 
 export default function Home() {
 
@@ -12,9 +13,13 @@ export default function Home() {
 
       <hr className="border-t-2 text-ink my-4" />
 
-      <Suspense fallback={<p>Loading Todays Date...</p>}>
-        <PaperDate />
-      </Suspense>
+      <div className="flex">
+        <Suspense fallback={<p className="text-left m-auto">Loading Todays Date...</p>}>
+          <PaperDate />
+        </Suspense>
+        <Link href="/about" className="text-right m-auto text-blue-500">About</Link>
+      </div>
+      
 
       <hr className="border-t-2 text-ink my-4" />
 

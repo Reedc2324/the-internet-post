@@ -15,6 +15,6 @@ export default async function PaperDate() {
         timeZone: "America/New_York"
     });
 
-  return <p className="text-center m-auto text-ink font-serif">{today_date}</p>
+  return <p className="text-left m-auto text-ink font-serif">{today_date}</p>
 }
 
