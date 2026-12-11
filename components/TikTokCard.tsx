@@ -28,7 +28,7 @@ export default function TikTokCard({
     });
 
     return (
-        <div className="block justify-left my-4 rounded-md w-full">
+        <div className="block my-4 rounded-md w-full min-w-0">
             <iframe
                 src={`https://www.tiktok.com/player/v1/${videoId}?${params.toString()}`}
                 className="relative z-10 border-0 rounded-3xl w-full"
@@ -38,8 +38,8 @@ export default function TikTokCard({
                 loading="lazy"
                 title="TikTok Video"
             />
-            <h2 className="font-bold text-center text-x">{tagline}</h2>
-            <a className="block text-center font-bold font-serif text-sm" href={`https://www.tiktok.com/@${username}`}>Creator: @{username}</a>
+            <h2 className="font-bold text-center text-base">{tagline}</h2>
+            <a className="block py-2 wrap-anywhere text-center font-bold font-serif text-sm" href={`https://www.tiktok.com/@${username}`}>Creator: @{username}</a>
         </div>
     );
 }

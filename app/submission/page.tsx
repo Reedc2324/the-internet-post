@@ -6,7 +6,7 @@ import React from 'react'
 import { useState } from 'react';
 import { submitVideo } from './actions';
 
-export default function page() {
+export default function Page() {
 
   const [url, setUrl] = useState('')
   const instagramRegex = /^https?:\/\/(?:www\.)?instagram\.com\/reel\/[A-Za-z0-9_-]+\/?(?:\?[^\s]*)?$/;
@@ -22,16 +22,16 @@ export default function page() {
   return (
     <div>
       <div>
-        <h1 className="text-6xl text-center m-auto font-serif font-bold py-6 bg-paper">The Internet Post</h1>
-        <p className="text-xl text-center m-auto font-serif">All of the trends. None of the doomscrolling</p>
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl text-center m-auto font-serif font-bold py-4 sm:py-6 bg-paper">The Internet Post</h1>
+        <p className="text-base sm:text-xl text-center m-auto font-serif">All of the trends. None of the doomscrolling</p>
         <hr className="border-t-2 text-ink my-4" />
       </div>
-      <div className="flex w-full gap-10 items-start px-5">
+      <div className="grid grid-cols-1 lg:grid-cols-2 w-full gap-8 lg:gap-10 items-start">
 
-    <div>
-        <a href='../'>&larr; Back to todays edition</a>
+    <div className="w-full min-w-0">
+        <a className="inline-flex min-h-11 items-center underline" href='../'>&larr; Back to todays edition</a>
         <h1 className="text-3xl">Submit your video!</h1>
-        <p>Enter your video's URL</p>
+        <p>Enter your video&apos;s URL</p>
 
         <form action={handleSubmit} className="py-10">
             <div>
@@ -46,12 +46,9 @@ export default function page() {
                     type="text"
                     name="url"
                     placeholder="Enter URL!"
-                    className="border rounded-lg p-3"
+                    className="w-full min-w-0 border rounded-lg p-3 text-base"
                     value={url}
                     onChange={(e) => setUrl(e.target.value)}
-                    style={{
-                    width: `${Math.min(Math.max(url.length + 2, 20), 60)}ch`
-                    }}
                 />
             </div>
 
@@ -60,7 +57,7 @@ export default function page() {
                 <select
                     id="category-selection"
                     name="category"
-                    className="block border rounded-lg p-3"
+                    className="block w-full sm:w-auto max-w-full border rounded-lg p-3 text-base"
                 >
                     <option value="featured">None</option>
                     <option value="sports">Sports</option>
@@ -68,11 +65,11 @@ export default function page() {
                     <option value="culture">Culture</option>
                 </select>
             </div>
-            <button className='bg-blue-600 p-5 border-2 border-blue-900 rounded-xl font-bold text-xl hover:bg-blue-400 hover:scale-105 cursor-pointer'>Submit Your Video!</button>
+            <button className='w-full sm:w-auto bg-blue-600 p-5 border-2 border-blue-900 rounded-xl font-bold text-xl hover:bg-blue-400 hover:scale-105 cursor-pointer'>Submit Your Video!</button>
         </form>
     </div>
 
-    <div className="w-fit ml-auto text-center mr-20">
+    <div className="w-full min-w-0 max-w-[400px] mx-auto text-center">
         {url !== "" && (
             <h2 className="text-3xl">Preview:</h2>
         )}
