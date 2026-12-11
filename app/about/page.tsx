@@ -63,7 +63,7 @@ export default function AboutPage() {
 
                 <h2 className="text-2xl font-bold mt-6">Contributors</h2>
                 <p className="mt-2 leading-relaxed">
-                    Connor Reed, Matyi Kari, and Jared Deras
+                    Conner Reed, Matyi Kari, and Jared Deras
                 </p>
             </div>
 
