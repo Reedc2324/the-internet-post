@@ -19,19 +19,17 @@ export default function Home() {
       <hr className="border-t-2 text-ink my-4" />
 
       <div className="w-full">
-        <h1 className="text-3xl font-serif font-bold py-2">Todays Edition</h1>
-        <hr className="border-t my-2 w-1/2" />
-
-
         <div className="grid grid-cols-1 lg:grid-cols-2 items-start w-full gap-8 lg:gap-12">
             <div className="w-full min-w-0 max-w-[400px] mx-auto h-fit">
+              <h2 className="text-3xl font-serif font-bold py-2 text-left">Todays Edition</h2>
+              <hr className="border-t my-2" />
               <Suspense fallback={<p>Loading Video</p>}>
                 <CategoryVideo table={"featured"} tagline="Todays Top Video" rank={1} />
               </Suspense>
             </div>
 
-            <div className="w-full min-w-0 max-w-[400px] mx-auto text-center lg:text-right">
-              <h1 className="text-2xl font-bold">In Other News</h1>
+            <div className="w-full min-w-0 max-w-[400px] mx-auto text-left">
+              <h2 className="text-3xl font-serif font-bold py-2 text-left">In Other News</h2>
               <hr className="border-t my-2" />
               <div className="w-full min-w-0 text-left">
                 <Suspense fallback={<p>Loading Video</p>}>

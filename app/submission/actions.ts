@@ -1,23 +1,25 @@
-import React from 'react'
+'use server'
+
+import { resolveVideoUrl } from '@/lib/resolve-video-url';
 import { supabase } from '@/lib/supabase';
   
 export async function submitVideo(formData: FormData) {
-    const url = formData.get("url");
+    const inputUrl = formData.get("url");
     const category = formData.get("category");
 
-    if (typeof url !== "string" || typeof category !== "string") {
+    if (typeof inputUrl !== "string" || typeof category !== "string") {
         throw new Error("Invalid form data");
     }
 
-    const instagramRegex = /^https?:\/\/(?:www\.)?instagram\.com\/reel\/[A-Za-z0-9_-]+\/?(?:\?[^\s]*)?$/;
-
-    if(!instagramRegex.test(url)){
-        alert("Invalid Instagram Reel URL");
-        return false;
+    if (!['featured', 'sports', 'tech', 'culture'].includes(category)) {
+        return { error: 'Choose a valid category.' };
     }
-
-    console.log("URL:", url);
-    console.log("Category:", category);
+    let url: string;
+    try {
+        url = await resolveVideoUrl(inputUrl);
+    } catch (error) {
+        return { error: error instanceof Error ? error.message : 'Could not resolve this link.' };
+    }
 
     // Database insertion will go here
     const {data, error} = await supabase
@@ -27,8 +29,7 @@ export async function submitVideo(formData: FormData) {
         .maybeSingle()
 
     if (error) {
-        throw new Error(error.message);
-        return;
+        return { error: 'Could not submit your video. Please try again.' };
     }
 
     if(data){
@@ -40,10 +41,10 @@ export async function submitVideo(formData: FormData) {
         .eq("url", url)
 
         if(error){
-            throw new Error(error.message)
+            return { error: 'Could not submit your video. Please try again.' };
         }
 
-        console.log("Voted Added")
+
     } else{
         const submit_date = new Date().toISOString().split("T")[0];
         const {error} = await supabase
@@ -56,10 +57,11 @@ export async function submitVideo(formData: FormData) {
         })
 
         if(error){
-            throw new Error(error.message)
+            return { error: 'Could not submit your video. Please try again.' };
         }
     }
 
     
 
+    return { success: true };
 }

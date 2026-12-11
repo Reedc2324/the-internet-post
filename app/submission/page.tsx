@@ -3,21 +3,59 @@
 import InstagramCard from '@/components/InstagramCard';
 import TikTokCard from '@/components/TikTokCard';
 import React from 'react'
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { parseVideoUrl } from '@/lib/video-url';
 import { submitVideo } from './actions';
 
 export default function Page() {
 
   const [url, setUrl] = useState('')
-  const instagramRegex = /^https?:\/\/(?:www\.)?instagram\.com\/reel\/[A-Za-z0-9_-]+\/?(?:\?[^\s]*)?$/;
+  const [resolution, setResolution] = useState<{ input: string; url?: string; error?: string } | null>(null);
+  const [message, setMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const link = parseVideoUrl(url);
+  const resolved = resolution?.input === url ? resolution : null;
+  const previewUrl = link?.shortened ? resolved?.url : link?.url;
+  const resolving = !!link?.shortened && !resolved;
 
+  useEffect(() => {
+    if (!parseVideoUrl(url)?.shortened) return;
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const response = await fetch('/api/resolve-video', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url }),
+          signal: controller.signal,
+        });
+        const result = await response.json();
+        if (!controller.signal.aborted) {
+          setResolution({ input: url, ...(response.ok ? { url: result.url } : { error: result.error }) });
+        }
+      } catch {
+        if (!controller.signal.aborted) setResolution({ input: url, error: 'Could not resolve this link. Check your connection or try the full video link.' });
+      }
+    }, 400);
+    return () => { clearTimeout(timer); controller.abort(); };
+  }, [url]);
 
-  async function handleSubmit(formData : FormData) {
-    if (await submitVideo(formData) == false){
-        setUrl("");
-    }else{
-        setUrl("")
-    }
+  async function handleSubmit(formData: FormData) {
+    setSubmitting(true);
+    setMessage('');
+    // Save the expanded URL so edition cards and duplicate checks use the same URL.
+    if (previewUrl) formData.set('url', previewUrl);
+    try {
+      const result = await submitVideo(formData);
+      if (result.error) setMessage(result.error);
+      else {
+        setUrl('');
+        setResolution(null);
+        setMessage('Video submitted!');
+      }
+    } catch {
+      setMessage('Could not submit your video. Please try again.');
+    } finally { setSubmitting(false); }
   }
   return (
     <div>
@@ -36,19 +74,15 @@ export default function Page() {
         <form action={handleSubmit} className="py-10">
             <div>
                 <h2 className="text-3xl font-bold">URL:</h2>
-                {!url.includes("instagram.com") && !url.includes("tiktok.com") && url != "" &&
-                    <p className='text-red-500'>Enter an Instagram Reel or a Tiktok</p>
-                }
-                {!instagramRegex.test(url) && url != "" &&
-                    <p className='text-red-500'>Invalid Link</p>
-                }
+                {url.trim() && !link && <p className="text-red-500">Enter an Instagram Reel or TikTok video link.</p>}
                 <input
                     type="text"
                     name="url"
                     placeholder="Enter URL!"
                     className="w-full min-w-0 border rounded-lg p-3 text-base"
                     value={url}
-                    onChange={(e) => setUrl(e.target.value)}
+                    onChange={(e) => { setUrl(e.target.value); setResolution(null); setMessage(''); }}
+                    disabled={submitting}
                 />
             </div>
 
@@ -65,7 +99,8 @@ export default function Page() {
                     <option value="culture">Culture</option>
                 </select>
             </div>
-            <button className='w-full sm:w-auto bg-blue-600 p-5 border-2 border-blue-900 rounded-xl font-bold text-xl hover:bg-blue-400 hover:scale-105 cursor-pointer'>Submit Your Video!</button>
+            <button disabled={!previewUrl || resolving || submitting} className='w-full sm:w-auto bg-blue-600 p-5 border-2 border-blue-900 rounded-xl font-bold text-xl hover:bg-blue-400 hover:scale-105 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed'>{submitting ? 'Submitting…' : 'Submit Your Video!'}</button>
+            <p role="status" className="mt-3">{message}</p>
         </form>
     </div>
 
@@ -74,12 +109,15 @@ export default function Page() {
             <h2 className="text-3xl">Preview:</h2>
         )}
 
-        {url.includes("tiktok.com") && (
-            <TikTokCard videoURL={url} />
+        {resolving && <p role="status">Resolving TikTok share link…</p>}
+        {resolved?.error && <p role="alert" className="text-red-500">{resolved.error}</p>}
+
+        {previewUrl && link?.platform === "tiktok" && (
+            <TikTokCard videoURL={previewUrl} />
         )}
 
-        {url.includes("instagram.com") && (
-            <InstagramCard reelURL={url} showCaptions={false} />
+        {previewUrl && link?.platform === "instagram" && (
+            <InstagramCard reelURL={previewUrl} showCaptions={false} />
         )}
     </div>
 
